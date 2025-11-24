@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Dish Form</title>
+</head>
+<body>
+<h1 th:text="${dish.id} != null ? 'Edit Dish' : 'Add Dish'"></h1>
+
+<form th:action="${dish!= null ? '/dishes/edit/' + dish.id : '/dishes/add'}" method="post">
+    <label>DishId: <input type="text" name="dishId" th:value="${dish.dishId}"/></label><br/>
+    <label>Name: <input type="text" name="name" th:value="${dish.name}"/></label><br/>
+    <label>Cuisine: <input type="text" name="cuisine" th:value="${dish.cuisine}"/></label><br/>
+    <label>PreparationTime: <input type="number" name="preparationTime" th:value="${dish.preparationTime}"/></label><br/>
+    <button type="submit">Save</button>
+</form>
+
+<p><a th:href="@{/dishes}">Back to list</a></p>
+</body>
+</html>
